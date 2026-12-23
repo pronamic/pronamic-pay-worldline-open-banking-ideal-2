@@ -40,9 +40,10 @@ final class Integration extends AbstractGatewayIntegration {
 	private $service_client;
 
 	/**
-	 * Initiating Party ID label.
+	 * Initiating Party ID label, or a callback that returns it. The integration is
+	 * constructed before `init`, a callback allows the label to be translated later.
 	 *
-	 * @var string|null
+	 * @var string|\Closure|null
 	 */
 	private $initiating_party_label;
 
@@ -87,7 +88,7 @@ final class Integration extends AbstractGatewayIntegration {
 		$this->service_base_domain = $args['base_domain'];
 		$this->service_client      = $args['client'];
 
-		if ( \is_string( $args['initiating_party_label'] ) ) {
+		if ( \is_string( $args['initiating_party_label'] ) || $args['initiating_party_label'] instanceof \Closure ) {
 			$this->initiating_party_label = $args['initiating_party_label'];
 		}
 
@@ -124,6 +125,19 @@ final class Integration extends AbstractGatewayIntegration {
 	}
 
 	/**
+	 * Get initiating party label.
+	 *
+	 * @return string
+	 */
+	private function get_initiating_party_label() {
+		if ( $this->initiating_party_label instanceof \Closure ) {
+			return ( $this->initiating_party_label )();
+		}
+
+		return $this->initiating_party_label ?? \__( 'Initiating Party ID', 'pronamic-pay-worldline-open-banking-ideal-2' );
+	}
+
+	/**
 	 * Get settings fields.
 	 *
 	 * @return array<int, array<string, mixed>>
@@ -134,7 +148,7 @@ final class Integration extends AbstractGatewayIntegration {
 		// Merchant ID.
 		$merchant_field = [
 			'section'  => 'general',
-			'title'    => null === $this->initiating_party_label ? \__( 'Initiating Party ID', 'pronamic-pay-worldline-open-banking-ideal-2' ) : $this->initiating_party_label,
+			'title'    => $this->get_initiating_party_label(),
 			'meta_key' => '_pronamic_gateway_worldline_initiating_party_id',
 			'type'     => 'text',
 			'classes'  => [ 'code' ],

@@ -52,7 +52,7 @@ add_filter(
 				'base_domain'            => 'https://digitalroutingservice.awltest.de',
 				'app'                    => 'IDEAL',
 				'client'                 => 'ABN',
-				'initiating_party_label' => __( 'BC number', 'pronamic-pay-worldline-open-banking-ideal-2' ),
+				'initiating_party_label' => static fn() => __( 'BC number', 'pronamic-pay-worldline-open-banking-ideal-2' ),
 				'merchant_options'       => [
 					'202020'   => 'Test Merchant A',
 					'20202020' => 'Test Merchant B',
@@ -68,7 +68,7 @@ add_filter(
 				'base_domain'            => 'https://ecommerce.abnamro.nl',
 				'app'                    => 'IDEAL',
 				'client'                 => 'ABN',
-				'initiating_party_label' => __( 'BC number', 'pronamic-pay-worldline-open-banking-ideal-2' ),
+				'initiating_party_label' => static fn() => __( 'BC number', 'pronamic-pay-worldline-open-banking-ideal-2' ),
 			]
 		);
 
@@ -81,7 +81,7 @@ add_filter(
 				'base_domain'            => 'https://routingservice-rabo.awltest.de',
 				'app'                    => 'IDEAL',
 				'client'                 => 'RaboiDEAL',
-				'initiating_party_label' => __( 'Dashboard ID', 'pronamic-pay-worldline-open-banking-ideal-2' ),
+				'initiating_party_label' => static fn() => __( 'Dashboard ID', 'pronamic-pay-worldline-open-banking-ideal-2' ),
 				'merchant_options'       => [
 					'002881' => 'Test Merchant A',
 					'002882' => 'Test Merchant B',
@@ -97,7 +97,7 @@ add_filter(
 				'base_domain'            => 'https://ideal.rabobank.nl',
 				'app'                    => 'IDEAL',
 				'client'                 => 'RaboiDEAL',
-				'initiating_party_label' => __( 'Dashboard ID', 'pronamic-pay-worldline-open-banking-ideal-2' ),
+				'initiating_party_label' => static fn() => __( 'Dashboard ID', 'pronamic-pay-worldline-open-banking-ideal-2' ),
 			]
 		);
 
@@ -109,7 +109,7 @@ add_filter(
 				'base_domain'            => 'https://digitalroutingservice.awltest.de',
 				'app'                    => 'IDEAL',
 				'client'                 => 'RaboiDEAL',
-				'initiating_party_label' => __( 'Dashboard ID', 'pronamic-pay-worldline-open-banking-ideal-2' ),
+				'initiating_party_label' => static fn() => __( 'Dashboard ID', 'pronamic-pay-worldline-open-banking-ideal-2' ),
 				'merchant_options'       => [
 					'002881' => 'Test Merchant A',
 					'002882' => 'Test Merchant B',
