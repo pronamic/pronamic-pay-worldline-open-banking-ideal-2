@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-28
+
 ### Fixed
 
 - Fixed translations being loaded before `init` by the initiating party labels ([pronamic/wp-pay-core#201](https://github.com/pronamic/wp-pay-core/issues/201)).
+
+Full set of changes: [`1.6.0...1.6.1`][1.6.1]
+
+[1.6.1]: https://github.com/pronamic/pronamic-pay-worldline-open-banking-ideal-2/compare/v1.6.0...v1.6.1
 
 ## [1.6.0] - 2026-12-23
 
